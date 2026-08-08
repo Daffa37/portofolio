@@ -1,13 +1,9 @@
-import react from '@vitejs/plugin-react';
-import laravel from 'laravel-vite-plugin';
 import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
 
 export default defineConfig({
-    plugins: [
-        laravel({
-            input: ['resources/css/app.css', 'resources/js/App.jsx'], // UBAH .tsx MENJADI .jsx
-            refresh: true,
-        }),
-        react(),
-    ],
+    plugins: [react()],
+    build: {
+        outDir: 'public/build',
+    }
 });
